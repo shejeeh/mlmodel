@@ -1,0 +1,76 @@
+Trusted / clearly legitimate
+
+https://www.google.com
+Expect: Legitimate. (Trusted .com, HTTPS, low entropy.)
+
+https://github.com
+Expect: Legitimate. (Trusted brand name, HTTPS.)
+
+https://www.wikipedia.org
+Expect: Legitimate. (Trusted TLD .org.)
+
+https://www.yit.edu.in
+Expect: Legitimate; model may flag but whitelist rule should mark legit. (Edu domain, HTTPS.)
+
+https://www.bloomberg.com
+Expect: Legitimate. (Known brand, safe structure.)
+
+Tricky-but-legit (may cause false positives before whitelist)
+
+https://sub.shop.example.com
+Expect: Legitimate, but many subdomains could raise suspicion if too many. (If >3 subdomains may increase suspicion.)
+
+https://example-secure.com/login
+Expect: Might be flagged by ML because of word “secure”, check rule layer/blacklist. (Keyword could trigger blacklist.)
+
+https://xn--80ak6aa92e.com
+Expect: Potentially suspicious. (Punycode domain — looks odd; entropy/characters.)
+
+Obvious phishing-like (should be caught)
+
+http://paypal-login-secure.com
+Expect: Phishing flagged by blacklist or rules. (Phishing keyword plus no HTTPS.)
+
+http://secure-update-paypal.com/verify
+Expect: Phishing. (Keywords and non-HTTPS.)
+
+http://bankofindia-login.verify-user.com
+Expect: Phishing. (Brand impersonation + deceptive subdomain.)
+
+https://confirm-account-paypal.example.xyz
+Expect: Likely phishing. (Keywords + suspicious TLD.)
+
+IP-based and local-address tests
+
+http://192.168.0.45/login
+Expect: Phishing by rule. (Contains IP in domain.)
+
+http://203.0.113.5:8080/account
+Expect: Phishing. (IP + port.)
+
+Obfuscated / encoded / high-entropy
+
+http://www.example.com/%2F%78%61%62%63
+Expect: Suspicious if obfuscation flagged. (Percent-encoding seen as obfuscation.)
+
+https://b4nky-z9x7qj.example
+Expect: Possibly phishing. (High entropy / random-looking label.)
+
+http://xn--example%2ecom
+Expect: Suspicious. (Encoded / odd characters.)
+
+Long path / deep path tests
+
+https://www.example.com/a/very/long/path/with/many/segments/index.html
+Expect: May increase path-depth feature, borderline.
+
+https://very-long-domain-name-example-with-lots-of-words.com/path
+Expect: Could be suspicious if URL length is high.
+
+@ symbol and uncommon cases
+
+http://example.com@evil.com
+Expect: Phishing. (@ symbol is a classic trick; rule flags it.)
+
+http://user:pass@example.com/login
+Expect: Suspicious. (Credentials in URL, unusual pattern.)
